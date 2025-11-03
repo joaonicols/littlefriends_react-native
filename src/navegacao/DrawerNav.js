@@ -1,6 +1,8 @@
 import React from "react";
 import { createDrawerNavigator } from "@react-navigation/drawer";
 
+import Splash from "../components/Splash"
+import Login from "../components/Login"
 import Home from "../components/Home";
 import Categorias from "../components/Categorias";
 import Details from "../components/Details";
@@ -26,6 +28,8 @@ export default props => {
                 headerTitle: "",
             }}
         >
+            <Drawer.Screen name="Splash" component={Splash} />
+            <Drawer.Screen name="Login" component={Login} />
             <Drawer.Screen name="Home" component={Home} />
             <Drawer.Screen name="Categorias" component={Categorias} />
             <Drawer.Screen name="Details" component={Details} />

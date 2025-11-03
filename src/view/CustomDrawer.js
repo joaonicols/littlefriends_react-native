@@ -10,7 +10,7 @@ export default props => {
                     <Image source={require('../assets/pet_logo.png')} style={styles.logo} />
                     <Text style={styles.titulo_logo}>Little Friends</Text>
                     <Text style={styles.subtitulo_logo}>sac@little-friends.com</Text>
-                    <Text style={styles.telefone_logo}>+55-11-3737-3900</Text>
+                    <Text style={styles.telefone_logo}>+55 (11)3737-3900</Text>
                 </View>
                 <DrawerItemList {...props} />
             </DrawerContentScrollView>

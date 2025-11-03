@@ -1,66 +1,125 @@
 import React from "react";
-import { View, Text, StyleSheet, Image, TouchableOpacity } from "react-native";
+import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
+import { Card, Icon, IconButton, MD3Colors } from "react-native-paper";
 
-export default props => {
-  return (
-    <View style={styles.container}>
-      <Text style={styles.titulo}>Menu Principal</Text>
+export default ({ navigation }) => {
+    return (
+        <View style={styles.container}>
+            <View style={styles.conteudo}>
+                <View style={styles.headerTitle}>
+                    <TouchableOpacity
+                        style={styles.botaoVoltar}
+                        onPress={() => navigation.navigate('Login')}>
+                        <Icon source="arrow-left" size={50} color="#F79829" />
+                    </TouchableOpacity>
+                    <Text style={styles.titulo}>Menu Principal</Text>
+                </View>
+            </View>
+            <View style={styles.cardHorizontal}>
+                <Card style={styles.cardContainer}>
+                    <Card.Content style={styles.cardContainer}>
+                        <Card.Cover
+                            style={styles.cardImage}
+                            source={require('../assets/menu_principal/pet-shop.png')} />
+                        <Text style={styles.cardTitulo}>Categoria</Text>
 
-      <View style={styles.grupoCard}>
-        <View style={styles.cards}>
-          <Image
-            style={styles.imgTitCard}
-            source={require('../assets/pet_dog.jpg')}
-          />
-          <Text style={styles.txtTitCard}>Lanches</Text>
+                    </Card.Content>
+                </Card>
+                <Card style={styles.cardContainer}>
+                    <Card.Content style={styles.cardContainer}>
+                        <Card.Cover
+                            style={styles.cardImage}
+                            source={require('../assets/menu_principal/report.png')} />
+                        <Text style={styles.cardTitulo}>Detalhes</Text>
+
+                    </Card.Content>
+                </Card>
+            </View>
+            <View style={styles.cardHorizontal}>
+                <Card style={styles.cardContainer}>
+                    <Card.Content style={styles.cardContainer}>
+                        <Card.Cover
+                            style={styles.cardImage}
+                            source={require('../assets/menu_principal/finding.png')} />
+                        <Text style={styles.cardTitulo}>Explorar</Text>
+
+                    </Card.Content>
+                </Card>
+                <Card style={styles.cardContainer}>
+                    <Card.Content style={styles.cardContainer}>
+                        <Card.Cover
+                            style={styles.cardImage}
+                            source={require('../assets/menu_principal/donation.png')} />
+                        <Text style={styles.cardTitulo}>Doações</Text>
+
+                    </Card.Content>
+                </Card>
+            </View>
+            <View style={styles.cardHorizontal}>
+                <Card style={styles.cardContainer}>
+                    <Card.Content style={styles.cardContainer}>
+                        <Card.Cover
+                            style={styles.cardImage}
+                            source={require('../assets/menu_principal/pet-food.png')} />
+                        <Text style={styles.cardTitulo}>Produtos</Text>
+
+                    </Card.Content>
+                </Card>
+                <Card style={styles.cardContainer}>
+                    <Card.Content style={styles.cardContainer}>
+                        <Card.Cover
+                            style={styles.cardImage}
+                            source={require('../assets/menu_principal/pet-caren.png')} />
+                        <Text style={styles.cardTitulo}>Care</Text>
+
+                    </Card.Content>
+                </Card>
+            </View>
         </View>
-
-        <View style={styles.cards}>
-          <Image
-            style={styles.imgTitCard}
-            source={require('../assets/pet_logo.png')}
-          />
-          <Text style={styles.txtTitCard}>Bebidas</Text>
-        </View>
-      </View>
-    </View>
-  );
-};
+    )
+}
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-  },
+    container: {
+        flex: 1,
+        backgroundColor: "#FEFDF9"
+    },
+    headerTitle: {
+        width: "95%",
+        flexDirection: "row",
+        alignContent: "center",
+    },
+    conteudo: {
+        justifyContent: "center",
+        alignItems: "center",
+    },
+    titulo: {
+        marginTop: 10,
+        marginLeft: 60,
+        fontFamily: "PassionOne-Bold",
+        fontSize: 30,
+        color: "#F79829",
+    },
+    cardContainer: {
+        margin: 10,
+        alignItems: "center",
+        width: 200,
+        height: 250,
+    },
+    cardImage: {
+        width: 180,
+        height: 180,
+    },
+    cardTitulo: {
+        fontSize: 30,
+        margin: 10,
+        fontFamily: "PassionOne-Bold",
 
-  titulo: {
-    fontSize: 24,
-    color: '#fff',
-    alignSelf: 'center',
-    margin: 20,
-  },
-
-  cards: {
-    margin: 10,
-    height: 230,
-    backgroundColor: '#FFA500',
-    width: 200,
-    borderRadius: 6,
-    padding: 5,
-    alignItems: 'center',
-  },
-
-  grupoCard: {
-    flexDirection: 'row'
-  },
-
-  imgTitCard: {
-    width: 180,
-    height: 180,
-  },
-  txtTitCard: {
-    fontWeight: 'bold',
-    fontSize: 21,
-    color: '#4a0358ff',
-  },
-});
+    },
+    cardHorizontal: {
+        flexDirection: "row",
+    },
+    button: {
+        color: "#ff0000ff",
+    }
+})
