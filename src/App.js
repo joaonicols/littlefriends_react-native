@@ -6,6 +6,7 @@ import { NavigationContainer } from "@react-navigation/native";
 import Categorias from "./components/Categorias"
 import MenuPrincipal from "./components/MenuPrincipal";
 import DrawerNav from "./navegacao/DrawerNav";
+import Cadastrar from "./components/Cadastrar";
 // import StackNav from '../src/navegacao/StackNav'
 
 export default props => {
@@ -13,9 +14,10 @@ export default props => {
         <SafeAreaView style={styles.container}>
             <NavigationContainer>
                 {/* <StackNav /> */}
-                <DrawerNav />
+                {/* <DrawerNav /> */}
                 {/* <Categorias /> */}
                 {/* <MenuPrincipal /> */}
+                <Cadastrar />
             </NavigationContainer>
         </SafeAreaView>
     )
